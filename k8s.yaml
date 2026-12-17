@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: db }
+spec:
+  selector: { matchLabels: { app: db } }
+  template:
+    metadata: { labels: { app: db } }
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.4
+          env:
+            - { name: MYSQL_ROOT_PASSWORD, value: fisio_local }
+            - { name: MYSQL_DATABASE, value: fisiocontrol }
+          readinessProbe:
+            exec: { command: ["mysqladmin", "ping", "-h", "127.0.0.1", "-pfisio_local"] }
+          volumeMounts:
+            - { name: sql, mountPath: /docker-entrypoint-initdb.d }
+      volumes:
+        - name: sql
+          configMap: { name: fisio-sql }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: db }
+spec:
+  selector: { app: db }
+  ports: [{ port: 3306 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: app }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: fisio } }
+  template:
+    metadata: { labels: { app: fisio } }
+    spec:
+      containers:
+        - name: fisio
+          image: fisiocontrol:v1
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef: { name: fisio-env }
+          env:
+            - { name: DB_HOST, value: db }
+            - { name: DB_PORT, value: "3306" }
+            - { name: DB_USERNAME, value: root }
+            - { name: DB_PASSWORD, value: fisio_local }
+            - { name: DB_DATABASE, value: fisiocontrol }
+            - { name: DB_SSL, value: "false" }
+            - { name: PORT, value: "3001" }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: fisio }
+spec:
+  type: LoadBalancer
+  selector: { app: fisio }
+  ports: [{ port: 8080, targetPort: 3001 }]
