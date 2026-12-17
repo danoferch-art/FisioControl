@@ -1,0 +1,230 @@
+:root {
+  --azul-principal: #173957;
+  --azul-secundario: #28618b;
+  --azul-hover: #254c6c;
+  --azul-claro: #e6f0fa;
+  --azul-suave: #f0f5fa;
+  --fondo-general: #f5f7fa;
+  --fondo-tarjeta: #ffffff;
+  --texto-principal: #243447;
+  --texto-secundario: #718096;
+  --texto-suave: #9aa6b2;
+  --texto-blanco: #ffffff;
+  --color-exito: #279567;
+  --color-exito-fondo: #e5f5ed;
+  --color-alerta: #e58b36;
+  --color-alerta-fondo: #fff0e3;
+  --color-peligro: #dc4c4c;
+  --color-peligro-fondo: #fdeaea;
+  --color-morado: #8661c5;
+
+  --borde: #e8edf2;
+  --borde-suave: #edf0f3;
+
+  --sombra: 0 2px 8px rgba(23, 57, 87, 0.06);
+  --sombra-hover: 0 5px 15px rgba(23, 57, 87, 0.10);
+  --sombra-modal: 0 15px 45px rgba(23, 57, 87, 0.16);
+
+  --radio: 12px;
+  --radio-pequeno: 8px;
+  --radio-grande: 14px;
+
+  --fuente-principal: 'Segoe UI', Arial, sans-serif;
+
+  --texto-xs: 11px;
+  --texto-sm: 12px;
+  --texto-base: 13px;
+  --texto-md: 14px;
+  --texto-lg: 16px;
+
+  --transicion: all 0.2s ease;
+  --transicion-rapida: all 0.15s ease;
+
+  --alto-encabezado: 76px;
+  --ancho-menu: 250px;
+  --ancho-contenido: 100%;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  font-family: var(--fuente-principal);
+  background: var(--fondo-general);
+  color: var(--texto-principal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+img,
+svg {
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--azul-secundario);
+  outline-offset: 3px;
+}
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+::selection {
+  color: var(--azul-principal);
+  background: var(--azul-claro);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 17px;
+  border: 1px solid transparent;
+  border-radius: var(--radio-pequeno);
+  font-size: var(--texto-base);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: var(--transicion);
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.btn-principal {
+  background: var(--azul-principal);
+  color: var(--texto-blanco);
+}
+.btn-principal:hover:not(:disabled) {
+  background: var(--azul-secundario);
+  box-shadow: var(--sombra-hover);
+}
+.btn-secundario {
+  background: var(--azul-claro);
+  color: var(--azul-secundario);
+}
+.btn-secundario:hover:not(:disabled) {
+  background: #d5e6f5;
+}
+.btn-cancelar {
+  background: #f1f3f5;
+  color: #536477;
+  border-color: var(--borde);
+}
+.btn-cancelar:hover:not(:disabled) {
+  background: #e7ebef;
+}
+.btn-eliminar {
+  background: var(--color-peligro);
+  color: var(--texto-blanco);
+}
+.btn-eliminar:hover:not(:disabled) {
+  background: #c83c3c;
+}
+.card {
+  background: var(--fondo-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--azul-secundario);
+  box-shadow: 0 0 0 3px rgba(40, 97, 139, 0.10);
+}
+
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.texto-secundario {
+  color: var(--texto-secundario);
+}
+
+.texto-suave {
+  color: var(--texto-suave);
+}
+
+.texto-exito {
+  color: var(--color-exito);
+}
+.texto-peligro {
+  color: var(--color-peligro);
+}
+.ancho-completo {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 1024px) {
+  .contenido-principal {
+    padding: 22px;
+  }
+}
+@media (max-width: 768px) {
+  .contenido-principal {
+    padding: 18px;
+  }
+  .btn {
+    padding: 9px 13px;
+  }
+}
+@media (max-width: 480px) {
+  .contenido-principal {
+    padding: 14px;
+  }
+  .btn {
+    font-size: var(--texto-sm);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
